@@ -1,0 +1,11 @@
+body {
+  background: #f8f9fa;
+}
+
+.book-card {
+  transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+  transform: scale(1.03);
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookstore</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container py-4">
+  <h1 class="text-center mb-4">📚 Online Bookstore</h1>
+
+  <!-- Search and Filter -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <input type="text" id="searchInput" class="form-control" placeholder="Search by title or author...">
+    </div>
+    <div class="col-md-6">
+      <select id="filterSelect" class="form-select">
+        <option value="All">All</option>
+        <option value="Classic">Classic</option>
+        <option value="Dystopian">Dystopian</option>
+        <option value="Self-help">Self-help</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Book Listings -->
+  <div class="row" id="bookList"></div>
+
+  <!-- Cart -->
+  <div class="mt-5 p-4 bg-white shadow rounded">
+    <h2>🛒 Cart</h2>
+    <ul id="cartList" class="list-group mb-3"></ul>
+    <p id="emptyCartMsg" class="text-muted">Your cart is empty.</p>
+    <div id="cartSummary" class="d-none">
+      <h5>Total: <span id="cartTotal" class="text-success fw-bold">$0.00</span></h5>
+      <button class="btn btn-success mt-2" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Book Details Modal -->
+<div class="modal fade" id="bookModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bookModalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="bookModalAuthor" class="text-muted"></p>
+        <p id="bookModalDesc"></p>
+        <p id="bookModalPrice" class="fw-bold text-success"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="script.js"></script>
+</body>
+</html>
